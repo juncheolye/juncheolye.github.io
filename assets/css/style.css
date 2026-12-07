@@ -1,0 +1,104 @@
+/* VOICE work: an academic homepage, calm and exact
+   IDEA a well-set proceedings page: hairline rules, hanging years, small venue tags
+   PICTURE the portrait, framed beside the name
+   COLOUR white ground, near-black ink, KAIST blue #004191 as the one accent, cool greys
+   TYPE Inter Tight 600 for name and headings + Inter for text
+   LAYOUT laptop: name, links and bio left, portrait right; phone: name beside a small portrait, bio below */
+
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f1115);--ink:light-dark(#15171c,#e7e9ee);--muted:light-dark(#5b6271,#9aa2b1);--line:light-dark(#e6e8ec,#252a33);--surface:light-dark(#f6f7f9,#161a21);--accent:light-dark(#004191,#8db4ff);--accent-soft:light-dark(#eaf0f8,#19243a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;transition:background-color .2s,color .2s}
+a{color:var(--accent);text-decoration:none}
+a:hover{text-decoration:underline;text-underline-offset:3px}
+img{max-width:100%;display:block}
+svg{flex:none}
+.wrap{max-width:880px;margin:0 auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+
+/* navigation */
+.nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);-webkit-backdrop-filter:saturate(1.4) blur(12px);backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:60px}
+.brand{font:600 17px/1 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.01em;color:var(--ink);white-space:nowrap}
+.brand:hover{text-decoration:none}
+.menu{display:flex;align-items:center;gap:2px}
+.menu a{color:var(--muted);font-size:15px;padding:7px 11px;border-radius:8px;white-space:nowrap}
+.menu a:hover{color:var(--ink);background:var(--surface);text-decoration:none}
+.theme{display:grid;place-items:center;width:38px;height:38px;margin-left:4px;border:0;border-radius:8px;background:none;color:var(--muted);cursor:pointer}
+.theme:hover{background:var(--surface);color:var(--ink)}
+.theme svg{width:18px;height:18px}
+.theme .sun{display:none}
+:root[data-theme=dark] .theme .sun{display:block}
+:root[data-theme=dark] .theme .moon{display:none}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .theme .sun{display:block}:root:not([data-theme=light]) .theme .moon{display:none}}
+
+/* about */
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 216px;grid-template-areas:"head photo" "bio photo";column-gap:56px;padding:64px 0 8px;scroll-margin-top:60px}
+.head{grid-area:head}
+.photo{grid-area:photo;align-self:start;margin:6px 0 0}
+.photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+.bio{grid-area:bio}
+h1{font:600 clamp(34px,5vw,46px)/1.05 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.025em;margin:0 0 10px}
+.role{margin:0 0 22px;color:var(--muted);font-size:17px}
+.links{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 30px;padding:0;list-style:none}
+.chip{display:inline-flex;align-items:center;gap:8px;height:36px;padding:0 14px;border:1px solid var(--line);border-radius:999px;color:var(--ink);font-size:14.5px;font-weight:500;white-space:nowrap;transition:border-color .15s,color .15s}
+.chip:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.chip svg{width:16px;height:16px}
+.bio p{margin:0 0 16px}
+
+/* sections */
+.sec{padding-top:44px;scroll-margin-top:60px}
+h2{font:600 24px/1.2 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.015em;margin:0 0 6px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.panel{margin-top:20px;padding:4px 24px;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+
+/* publications */
+.pub{display:grid;grid-template-columns:108px minmax(0,1fr);gap:18px;padding:20px 0}
+.pub+.pub{border-top:1px solid var(--line)}
+.tag{display:inline-block;margin-top:2px;padding:5px 9px;border-radius:6px;background:var(--accent-soft);color:var(--accent);font-size:12.5px;font-weight:600;line-height:1.2;white-space:nowrap}
+.tag.plain{background:var(--surface);color:var(--muted);border:1px solid var(--line)}
+.pub h3{margin:0 0 4px;font-size:16.5px;font-weight:600;line-height:1.4;letter-spacing:-.005em}
+.au,.vn{margin:0;color:var(--muted);font-size:15px;line-height:1.55}
+.au b{color:var(--ink);font-weight:600}
+.vn{margin-top:2px}
+.acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.btn{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--ink);font:500 13px/1 "Inter",system-ui,sans-serif;cursor:pointer;transition:border-color .15s,color .15s}
+.btn:hover{border-color:var(--accent);color:var(--accent);text-decoration:none}
+.btn:focus-visible,.chip:focus-visible,.theme:focus-visible,.menu a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.btn svg{width:13px;height:13px;transition:transform .2s}
+.btn[aria-expanded=true]{border-color:var(--accent);color:var(--accent)}
+.btn[aria-expanded=true] svg{transform:rotate(180deg)}
+.abs{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.abs>div{overflow:hidden}
+.abs.open{grid-template-rows:1fr}
+.abs p{margin:12px 0 0;padding:14px 16px;border-radius:10px;background:var(--surface);font-size:14.5px;line-height:1.65}
+.panel .abs p{background:var(--bg)}
+.yr{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:24px}
+.yr+.yr{border-top:1px solid var(--line)}
+.y{position:sticky;top:76px;align-self:start;margin:22px 0 0;font:600 20px/1 "Inter Tight","Inter",system-ui,sans-serif;letter-spacing:-.01em;color:var(--muted)}
+.y.small{font-size:14px;line-height:1.3;margin-top:24px}
+.note{margin:8px 0 0;color:var(--muted);font-size:14px}
+
+/* footer */
+footer{margin-top:64px;border-top:1px solid var(--line)}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;padding-top:24px;padding-bottom:32px;color:var(--muted);font-size:14px}
+
+@media (max-width:720px){
+.hero{column-gap:32px;grid-template-columns:minmax(0,1fr) 168px}
+.yr{grid-template-columns:minmax(0,1fr)}
+.y{position:static;margin:24px 0 0}
+.y.small{font-size:16px}
+}
+@media (max-width:600px){
+.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}
+.menu .opt{display:none}
+.hero{grid-template-columns:minmax(0,1fr) 92px;grid-template-areas:"head photo" "bio bio";column-gap:18px;padding-top:36px}
+.photo{margin:0}
+.photo img{border-radius:12px}
+.role{font-size:15.5px;margin-bottom:18px}
+.links{margin-bottom:24px}
+.pub{grid-template-columns:minmax(0,1fr);gap:8px;padding:18px 0}
+.tag{justify-self:start}
+.panel{padding:2px 16px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
